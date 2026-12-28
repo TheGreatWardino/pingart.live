@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — pingart.live</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body class="about-body">
+  <header class="topbar static-topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <a href="{{ url_for('index') }}" class="brand-name">pingart.live</a>
+    </div>
+    <div class="controls">
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Canvas</a>
+    </div>
+  </header>
+
+  <main class="about-main">
+    <h1>How Network Traffic Becomes Art</h1>
+    <p class="lead">
+      <strong>pingart.live</strong> turns TCP activity into layered geometric shapes in real time.
+      Every port family has a dedicated color, and every TCP flag or connection state chooses a basic shape.
+    </p>
+
+    <section class="about-card">
+      <h2>Color by TCP Port</h2>
+      <div class="table-grid">
+        {% for cat in palette.categories %}
+        <div class="grid-row">
+          <span class="swatch" style="background: {{ cat.color }};"></span>
+          <strong>{{ cat.label }}</strong>
+          <span class="muted">
+            {% if cat.ports %}
+              {{ cat.ports | join(', ') }}
+            {% else %}
+              Deterministic hue from port number
+            {% endif %}
+          </span>
+          <span class="desc">{{ cat.description }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="about-card">
+      <h2>Shape by TCP Flag / State</h2>
+      <div class="table-grid">
+        {% for item in palette.shapes %}
+        <div class="grid-row">
+          <span class="shape-icon shape-{{ item.shape }}" aria-hidden="true"></span>
+          <strong>{{ item.label }}</strong>
+          <span class="muted">{{ item.flag }}</span>
+          <span class="desc">{{ item.meaning }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="about-card">
+      <h2>Capture Modes</h2>
+      <ul class="mode-list">
+        <li>
+          <strong>Connections (default):</strong> Polls your machine's active TCP sockets using
+          <code>netstat</code>. Works without root privileges on macOS and Linux.
+        </li>
+        <li>
+          <strong>Simulate:</strong> Generates realistic synthetic TCP traffic across all port categories
+          and flags—great for demos and testing compositions.
+        </li>
+        <li>
+          <strong>Live:</strong> Reads raw TCP packets via <code>tcpdump</code>. Requires packet-capture
+          permissions (for example, running with <code>sudo PINGART_SOURCE=live python3 app.py</code>).
+        </li>
+      </ul>
+      <p class="note">
+        <strong>Privacy note:</strong> Browsers cannot inspect a visitor's raw network packets directly.
+        When you run this Python app locally, it reads traffic from your own machine.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
